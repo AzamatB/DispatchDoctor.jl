@@ -40,12 +40,14 @@ makedocs(;
     warnonly=[:missing_docs],
 )
 
-deploydocs(; repo="github.com/MilesCranmer/DispatchDoctor.jl", devbranch="main")
+# Both publication targets belong to upstream. Forks still build and test the docs.
+if get(ENV, "GITHUB_REPOSITORY", "") == "MilesCranmer/DispatchDoctor.jl"
+    deploydocs(; repo="github.com/MilesCranmer/DispatchDoctor.jl", devbranch="main")
 
-# Mirror to DAMTP:
-ENV["DOCUMENTER_KEY"] = ENV["DOCUMENTER_KEY_CAM"]
-ENV["GITHUB_REPOSITORY"] = "ai-damtp-cam-ac-uk/dispatchdoctor.git"
-deploydocs(;
-    repo="github.com/ai-damtp-cam-ac-uk/dispatchdoctor.git",
-    devbranch="main"
-)
+    withenv(
+        "DOCUMENTER_KEY" => ENV["DOCUMENTER_KEY_CAM"],
+        "GITHUB_REPOSITORY" => "ai-damtp-cam-ac-uk/dispatchdoctor.git",
+    ) do
+        deploydocs(; repo="github.com/ai-damtp-cam-ac-uk/dispatchdoctor.git", devbranch="main")
+    end
+end
