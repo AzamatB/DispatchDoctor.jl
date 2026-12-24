@@ -1667,6 +1667,7 @@ end
         Base.Experimental.@compiler_options infer = false
         @stable default_codegen_level = $codegen_level begin
             stable(x) = x + 1
+            stable_kw(x; k=1) = x + k
             unstable(x) = x > 0 ? x : 0.0
             unstable_kw(x; k=1) = x > 0 ? x : 0.0
         end
@@ -1687,6 +1688,7 @@ end
         end
 
         @test no_infer.stable(1) == 2
+        @test no_infer.stable_kw(1) == 2
         @test no_infer.unstable(1) == 1
         @test no_infer.unstable_kw(1; k=2) == 1
         @test no_infer.Inner.unstable(1) == 1
