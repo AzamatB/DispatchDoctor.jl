@@ -1,7 +1,7 @@
 name = "DispatchDoctor"
 uuid = "c2bcafe0-aaa5-4bef-983d-8af4248d41f3"
 authors = ["MilesCranmer <miles.cranmer@gmail.com> and contributors"]
-version = "0.4.29"
+version = "0.4.30"
 
 [deps]
 MacroTools = "1914dd2f-81c6-5fcd-8719-6d5c9610ff09"

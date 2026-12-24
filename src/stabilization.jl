@@ -330,18 +330,19 @@ function _stabilize_fnc(
     end
 
     ignore = haskey(func, :name) ? :($(ignore_function)(var"#self#")) : :(false)
-
-    # Check at runtime because infer=false may be set after the definition.
-    this_module = Expr(:macrocall, GlobalRef(Base, Symbol("@__MODULE__")), nothing)
+    # Check at run time because a module can disable inference after a definition.
+    should_error = :(
+        $(checker) &&
+        $(!)($ignore) &&
+        $(checking_enabled)() &&
+        $(inference_enabled)($(Base).@__MODULE__)
+    )
 
     func_simulator[:name] = simulator
     func[:body] = @q begin
         $(source_line)
         $T = $infer
-        if $(checker) &&
-            $(!)($ignore) &&
-            $(checking_enabled)() &&
-            $(inference_enabled)($this_module)
+        if $(should_error)
             $err
         end
 
