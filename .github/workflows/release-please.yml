@@ -12,6 +12,7 @@ permissions:
 
 jobs:
   release-please:
+    if: github.repository == 'MilesCranmer/DispatchDoctor.jl'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
